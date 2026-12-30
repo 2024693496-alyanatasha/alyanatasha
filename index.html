@@ -14,129 +14,82 @@
      CINEMATIC GRAND ENTRANCE
      ================================== -->
 
-<div id="grand-intro" class="grand-intro" hidden>
 
-    <!-- BURGUNDY AND OLIVE CURTAINS -->
+<!-- THE HEART OF ALYA -->
 
-    <div class="intro-curtain intro-left"></div>
+<div id="heart-intro" class="heart-intro" hidden>
 
-    <div class="intro-curtain intro-right"></div>
+    <div class="heart-frame"></div>
+    <div class="heart-inner-frame"></div>
 
+    <p class="heart-top-label">
+        A LITTLE PIECE OF MY WORLD
+    </p>
 
-    <!-- GOLD DECORATIONS -->
+    <div class="heart-center">
 
-    <div class="intro-frame"></div>
+        <svg class="heart-shape"
+             viewBox="0 0 260 245"
+             aria-hidden="true">
 
-    <div class="intro-inner-frame"></div>
+            <defs>
+                <linearGradient id="heartBurgundy"
+                    x1="0%" y1="0%"
+                    x2="100%" y2="100%">
 
-    <div class="intro-particles"
-         id="intro-particles"
-         aria-hidden="true">
-    </div>
+                    <stop offset="0%"
+                          stop-color="#804557"/>
 
+                    <stop offset="100%"
+                          stop-color="#421b28"/>
 
-    <!-- TOP LABEL -->
+                </linearGradient>
+            </defs>
 
-    <div class="intro-top-label">
+            <path
+                d="M130 226
+                   C105 203 12 139 12 76
+                   C12 12 91 -1 130 56
+                   C169 -1 248 12 248 76
+                   C248 139 155 203 130 226Z"
+                fill="url(#heartBurgundy)"
+                stroke="#d8bd96"
+                stroke-width="1.5"/>
 
-        <span>THE PERSONAL EDITION</span>
+            <path
+                d="M130 214
+                   C100 187 23 132 23 77
+                   C23 24 91 11 130 73
+                   C169 11 237 24 237 77
+                   C237 132 160 187 130 214Z"
+                fill="none"
+                stroke="#b89b72"
+                stroke-width="0.7"/>
 
-        <span>EST. 2026</span>
+        </svg>
 
-    </div>
-
-
-    <!-- SCENE 01 -->
-
-    <div class="intro-scene intro-scene-one"
-         aria-hidden="true">
-
-        <p>EVERY STORY</p>
-
-        <div class="intro-small-line"></div>
-
-        <p>BEGINS SOMEWHERE.</p>
-
-    </div>
-
-
-    <!-- SCENE 02 -->
-
-    <div class="intro-scene intro-scene-two"
-         aria-hidden="true">
-
-        <div class="intro-emblem">
-
-            <div class="intro-orbit"></div>
-
-            <div class="intro-orbit-second"></div>
-
-            <div class="intro-emblem-center">
-
-                <div class="intro-monogram">
-
-                    <span>A</span><span>N.</span>
-
-                </div>
-
-                <div class="intro-emblem-line"></div>
-
-                <p>EST. 2026</p>
-
-            </div>
-
+        <div class="heart-monogram">
+            <span>A</span><span>N.</span>
         </div>
 
     </div>
 
-
-    <!-- SCENE 03 -->
-
-    <div class="intro-scene intro-scene-three">
-
-        <p class="intro-introducing">
-            INTRODUCING
-        </p>
-
-        <h2>Alya Natasha.</h2>
-
-        <div class="intro-gold-line"></div>
-
-        <p class="intro-tagline">
-            A LIFE IN CHAPTERS
-        </p>
-
-    </div>
-
-
-    <!-- BOTTOM DETAILS -->
-
-    <div class="intro-bottom">
-
-        <p>
-            IDENTITY &bull; EDUCATION &bull; EXPERIENCE
-        </p>
-
-        <div class="intro-progress">
-
-            <div class="intro-progress-fill"></div>
-
-        </div>
-
-    </div>
-
-
-    <!-- SKIP BUTTON -->
+    <p class="heart-tagline">
+        Made with love, made with purpose.
+    </p>
 
     <button type="button"
-            class="intro-skip"
-            id="intro-skip">
+            id="heart-skip"
+            class="heart-skip">
 
         SKIP INTRO &#8599;
 
     </button>
 
 </div>
+
+<!-- END THE HEART OF ALYA -->
+
 
     <!-- Main navigation -->
     <header class="site-header">
@@ -165,7 +118,19 @@
     </span>
 
 </a>
-            <ul class="nav-links">
+    <button class="mobile-menu-toggle"
+        id="mobile-menu-toggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-navigation">
+
+    <span></span>
+    <span></span>
+    <span></span>
+
+</button>
+            <ul class="nav-links" id="mobile-navigation">
                 <li><a href="#home">Home</a></li>
                 <li><a href="#biodata">Biodata</a></li>
                 <li><a href="#education">Education</a></li>
@@ -3021,83 +2986,43 @@ if ("IntersectionObserver" in window) {
 })();
 </script>
 
-
-<!-- GRAND ENTRANCE JAVASCRIPT -->
+<!-- THE HEART OF ALYA JAVASCRIPT -->
 
 <script>
 (function () {
 
     const intro =
-        document.getElementById("grand-intro");
+        document.getElementById("heart-intro");
 
-    const skipButton =
-        document.getElementById("intro-skip");
+    const skip =
+        document.getElementById("heart-skip");
 
-    const particles =
-        document.getElementById("intro-particles");
-
-    if (!intro || !skipButton || !particles) {
+    if (!intro || !skip) {
         return;
     }
 
-    const reducedMotion = window.matchMedia(
+    if (window.matchMedia(
         "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    if (reducedMotion) {
+    ).matches) {
         return;
     }
-
-    /* CREATE FLOATING GOLD PARTICLES */
-
-    for (let i = 0; i < 28; i++) {
-
-        const particle =
-            document.createElement("span");
-
-        particle.className = "intro-particle";
-
-        particle.style.left =
-            Math.random() * 100 + "%";
-
-        particle.style.top =
-            Math.random() * 100 + "%";
-
-        particle.style.setProperty(
-            "--duration",
-            (3 + Math.random() * 4) + "s"
-        );
-
-        particle.style.setProperty(
-            "--delay",
-            Math.random() * 3 + "s"
-        );
-
-        particles.appendChild(particle);
-
-    }
-
-
-    /* START CINEMATIC INTRO */
 
     intro.hidden = false;
 
     document.body.classList.add(
-        "intro-playing"
+        "heart-playing"
     );
 
     const pageElements =
         Array.from(document.body.children)
-        .filter(function(element) {
+        .filter(element =>
+            element !== intro &&
+            element.tagName !== "SCRIPT" &&
+            element.tagName !== "STYLE"
+        );
 
-            return element !== intro &&
-                   element.tagName !== "SCRIPT" &&
-                   element.tagName !== "STYLE";
-
-        });
-
-    const previousInertStates =
-        pageElements.map(function(element) {
+    const previousStates =
+        pageElements.map(element => {
 
             const previous = element.inert;
             element.inert = true;
@@ -3107,26 +3032,21 @@ if ("IntersectionObserver" in window) {
 
     intro.classList.add("is-playing");
 
-    skipButton.focus({
-        preventScroll: true
-    });
+    skip.focus({ preventScroll: true });
 
     let finished = false;
 
-    let introTimer;
-
-
-    /* FINISH INTRO */
+    const timer = setTimeout(
+        finishIntro, 2900
+    );
 
     function finishIntro() {
 
-        if (finished) {
-            return;
-        }
+        if (finished) return;
 
         finished = true;
 
-        clearTimeout(introTimer);
+        clearTimeout(timer);
 
         intro.classList.add("is-closing");
 
@@ -3135,21 +3055,18 @@ if ("IntersectionObserver" in window) {
             intro.hidden = true;
 
             document.body.classList.remove(
-                "intro-playing"
+                "heart-playing"
             );
 
             pageElements.forEach(
-                function(element, index) {
-
+                (element, index) => {
                     element.inert =
-                        previousInertStates[index];
-
+                        previousStates[index];
                 }
             );
 
             document.removeEventListener(
-                "keydown",
-                handleEscape
+                "keydown", handleEscape
             );
 
             const brand =
@@ -3158,50 +3075,115 @@ if ("IntersectionObserver" in window) {
                 );
 
             if (brand) {
-
                 brand.focus({
                     preventScroll: true
                 });
-
             }
 
-        }, 1300);
+        }, 900);
 
     }
-
-
-    /* AUTOMATIC GRAND REVEAL */
-
-    introTimer = setTimeout(
-        finishIntro,
-        4900
-    );
-
-
-    /* SKIP INTRO */
-
-    skipButton.addEventListener(
-        "click",
-        finishIntro
-    );
-
-
-    /* ESCAPE KEY SUPPORT */
 
     function handleEscape(event) {
 
         if (event.key === "Escape") {
-
             finishIntro();
-
         }
 
     }
 
-    document.addEventListener(
-        "keydown",
-        handleEscape
+    skip.addEventListener(
+        "click", finishIntro
     );
+
+    document.addEventListener(
+        "keydown", handleEscape
+    );
+
+})();
+</script>
+
+
+<!-- MOBILE NAVIGATION JAVASCRIPT -->
+
+<script>
+(function () {
+
+    const menuButton =
+        document.getElementById("mobile-menu-toggle");
+
+    const navigation =
+        document.getElementById("mobile-navigation");
+
+    if (!menuButton || !navigation) {
+        return;
+    }
+
+    function closeMenu() {
+
+        menuButton.classList.remove("is-open");
+        navigation.classList.remove("is-open");
+
+        menuButton.setAttribute(
+            "aria-expanded", "false"
+        );
+
+    }
+
+    menuButton.addEventListener("click", function () {
+
+        const isOpen =
+            navigation.classList.toggle("is-open");
+
+        menuButton.classList.toggle(
+            "is-open", isOpen
+        );
+
+        menuButton.setAttribute(
+            "aria-expanded", String(isOpen)
+        );
+
+    });
+
+    navigation.querySelectorAll("a").forEach(
+        function (link) {
+
+            link.addEventListener("click", closeMenu);
+
+        }
+    );
+
+    document.addEventListener("click", function (event) {
+
+        if (!navigation.contains(event.target) &&
+            !menuButton.contains(event.target)) {
+
+            closeMenu();
+
+        }
+
+    });
+
+    document.addEventListener("keydown", function (event) {
+
+        if (event.key === "Escape") {
+
+            closeMenu();
+            menuButton.focus();
+
+        }
+
+    });
+
+    window.addEventListener("resize", function () {
+
+        if (window.innerWidth > 768) {
+
+            closeMenu();
+
+        }
+
+    });
 
 })();
 </script>
